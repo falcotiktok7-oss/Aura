@@ -7,7 +7,7 @@
 }
 
 body {
-  background-color: #f8f9fa;
+  background-color: #ffffff;
   color: #0f172a;
   min-height: 100vh;
   display: flex;
@@ -17,14 +17,14 @@ body {
 
 .app-shell {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   min-height: 100vh;
   background: #ffffff;
-  padding-bottom: 85px;
+  padding-bottom: 90px;
   position: relative;
 }
 
-/* White Frosted Header */
+/* White Header */
 .glass-header {
   position: sticky;
   top: 0;
@@ -32,22 +32,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  background: rgba(255, 255, 255, 0.92);
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid #f1f5f9;
 }
 
 .brand {
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   font-weight: 800;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.6px;
   color: #0f172a;
 }
 
 .profile-header-handle {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #0f172a;
 }
@@ -58,10 +57,9 @@ body {
   gap: 8px;
 }
 
-/* Clean Uniform Icon Buttons (No bulky box/border) */
 .icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: transparent;
   border: none;
@@ -69,26 +67,22 @@ body {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.18s ease;
 }
 
-.icon-btn:active {
-  background: #f1f5f9;
-}
+.icon-btn:active { background: #f1f5f9; }
 
 /* Tab Views */
 .tab-view { display: none; }
 .tab-view.active { display: block; }
-.section-pad { padding: 14px; }
+.section-pad { padding: 12px 16px; }
 
-/* Horizontal Circular Stories with Thin Colorful Ring */
+/* Horizontal Circular Stories (Larger 70px + Thin Colorful Ring) */
 .stories-row {
   display: flex;
   gap: 14px;
-  padding: 12px 16px;
+  padding: 10px 14px 14px;
   overflow-x: auto;
   scrollbar-width: none;
-  border-bottom: 1px solid #f1f5f9;
 }
 .stories-row::-webkit-scrollbar { display: none; }
 
@@ -96,14 +90,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .story-ring {
-  width: 62px;
-  height: 62px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   padding: 1.8px;
   background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6, #3b82f6);
@@ -119,7 +113,7 @@ body {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #ffffff;
+  border: 2.5px solid #ffffff;
   background: #f8fafc;
   color: #0f172a;
   display: grid;
@@ -127,36 +121,33 @@ body {
 }
 
 .story-name {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: #334155;
-  max-width: 64px;
+  max-width: 72px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Clean White Feed */
+/* SEAMLESS EDGE-TO-EDGE FEED (NO SEPARATE CARD DIVS/BOXES) */
 .feed {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 12px 14px;
 }
 
 .post-card {
+  width: 100%;
   background: #ffffff;
-  border: 1px solid #f1f5f9;
-  border-radius: 22px;
-  padding: 14px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  padding: 10px 0 16px;
+  border-top: 1px solid #f1f5f9;
 }
 
 .post-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  padding: 0 14px 10px;
 }
 
 .user-meta {
@@ -170,7 +161,6 @@ body {
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid #e2e8f0;
 }
 
 .user-name {
@@ -190,29 +180,20 @@ body {
   color: #0f172a;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
-.post-caption {
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: #1e293b;
-}
-
+/* Full-Bleed Edge-to-Edge Media (Touches Left & Right Screen) */
 .post-media-wrap {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 10px;
-  background: #f1f5f9;
+  width: 100%;
+  background: #f8fafc;
 }
 
 .post-media {
   width: 100%;
-  height: 280px;
+  height: 340px;
   object-fit: cover;
   display: block;
 }
@@ -221,11 +202,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 10px 14px 4px;
 }
 
 .action-group {
   display: flex;
-  gap: 12px;
+  gap: 14px;
 }
 
 .action-btn {
@@ -235,22 +217,28 @@ body {
   align-items: center;
   gap: 5px;
   color: #0f172a;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 4px;
+  padding: 2px;
 }
 
 .action-btn.liked { color: #e11d48; }
 .action-btn.saved { color: #2563eb; }
 
-/* Search & Profile */
+.post-caption {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #0f172a;
+  padding: 4px 14px 0;
+}
+
+/* Search & Profile (Seamless Edge-to-Edge Grid) */
 .search-box {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
   border-radius: 14px;
   padding: 10px 14px;
 }
@@ -260,46 +248,43 @@ body {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 .explore-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 8px;
 }
 
 .grid-tile {
-  border-radius: 14px;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  aspect-ratio: 1 / 1.1;
 }
 
 .grid-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
-.profile-card {
+.profile-section {
   text-align: center;
-  padding: 18px;
-  border: 1px solid #f1f5f9;
-  border-radius: 22px;
-  margin-bottom: 14px;
+  padding: 12px 16px 18px;
 }
 
 .profile-pic {
-  width: 74px;
-  height: 74px;
+  width: 78px;
+  height: 78px;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 8px;
 }
 
 .profile-title { font-size: 1.05rem; font-weight: 700; }
-.profile-handle { font-size: 0.82rem; color: #64748b; margin-top: 2px; }
+.profile-handle { font-size: 0.84rem; color: #64748b; margin-top: 2px; }
 
 .stats-row {
   display: flex;
@@ -312,16 +297,16 @@ body {
 .stat-box { display: flex; flex-direction: column; }
 .stat-box span { font-size: 0.74rem; color: #64748b; }
 
-/* COMPACT ROUNDED PILL FOOTER (UNIFORM EQUAL SIZE & THIN STROKE ICONS) */
+/* LARGER COMPACT ROUNDED PILL FOOTER (5 EQUAL-SIZED ICONS) */
 .bottom-dock {
   position: fixed;
-  bottom: 14px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   width: auto;
-  min-width: 235px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.92);
+  min-width: 315px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid #e2e8f0;
@@ -330,8 +315,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 0 12px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  padding: 0 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
   z-index: 60;
 }
 
@@ -339,8 +324,8 @@ body {
   background: none;
   border: none;
   color: #64748b;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
