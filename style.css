@@ -134,7 +134,7 @@ body {
 .story-ring {
   width: 62px;
   height: 62px;
-  border-radius: 20px;
+  border-radius: 50%;
   padding: 2.5px;
   background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
   box-shadow: 0 6px 16px rgba(59, 130, 246, 0.14);
@@ -148,7 +148,7 @@ body {
 .story-avatar {
   width: 100%;
   height: 100%;
-  border-radius: 17.5px;
+  border-radius: 50%;
   object-fit: cover;
   border: 2px solid #ffffff;
   background: #ffffff;
