@@ -36,28 +36,30 @@ function saveState() {
   }
 }
 
-/* Compress image so phone gallery photos save smoothly */
+/* Fast & Reliable Image Compression via ObjectURL */
 function compressImage(file, maxWidth, callback) {
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      const scale = Math.min(1, maxWidth / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      callback(canvas.toDataURL("image/jpeg", 0.82));
-    };
-    img.src = e.target.result;
+  const objectUrl = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const scale = Math.min(1, maxWidth / img.width);
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(objectUrl);
+    callback(canvas.toDataURL("image/jpeg", 0.8));
   };
-  reader.readAsDataURL(file);
+  img.onerror = () => {
+    URL.revokeObjectURL(objectUrl);
+    showToast("Image load nahi ho paayi, doosri photo chunein");
+  };
+  img.src = objectUrl;
 }
 
 /* 1. Direct Gallery Story Upload */
 function handleStoryUpload(event) {
-  const file = event.target.files[0];
+  const file = event.target.files && event.target.files[0];
   if (!file) return;
   compressImage(file, 720, (dataUrl) => {
     stories.unshift({ id: Date.now(), name: "founder", img: dataUrl });
@@ -75,7 +77,7 @@ function viewStory(imgUrl) {
 
 /* 2. Direct Gallery Profile DP Upload */
 function handleDpUpload(event) {
-  const file = event.target.files[0];
+  const file = event.target.files && event.target.files[0];
   if (!file) return;
   compressImage(file, 300, (dataUrl) => {
     userDp = dataUrl;
@@ -90,28 +92,35 @@ function handleDpUpload(event) {
 /* 3. Direct Gallery Post Upload */
 function openPostModal() {
   selectedMediaData = null;
+  const input = document.getElementById("postGalleryInput");
+  if (input) input.value = "";
   document.getElementById("mediaPreviewBox").style.display = "none";
+  document.getElementById("mediaPreviewBox").innerHTML = "";
   document.getElementById("galleryLabel").textContent = "Select Photo or Video from Gallery";
   openModal("postModal");
 }
 
 function previewSelectedMedia(event) {
-  const file = event.target.files[0];
+  const file = event.target.files && event.target.files[0];
   if (!file) return;
+
   const previewBox = document.getElementById("mediaPreviewBox");
-  document.getElementById("galleryLabel").textContent = file.name;
+  const label = document.getElementById("galleryLabel");
+  label.textContent = "Loading: " + file.name;
 
   if (file.type.startsWith("video/")) {
     selectedMediaType = "video";
     selectedMediaData = URL.createObjectURL(file);
     previewBox.innerHTML = `<video src="${selectedMediaData}" controls muted playsinline></video>`;
     previewBox.style.display = "block";
+    label.textContent = "Selected: " + file.name;
   } else {
     selectedMediaType = "image";
-    compressImage(file, 900, (dataUrl) => {
+    compressImage(file, 800, (dataUrl) => {
       selectedMediaData = dataUrl;
       previewBox.innerHTML = `<img src="${selectedMediaData}" alt="Preview" />`;
       previewBox.style.display = "block";
+      label.textContent = "Selected: " + file.name;
     });
   }
 }
