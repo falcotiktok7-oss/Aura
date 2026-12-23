@@ -4,26 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AURA</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
 
   <div class="app-shell">
     <!-- HOME TAB -->
     <div id="tab-home" class="tab-view active">
-      <!-- Top White Header: Left Logo, Right Heart & Paper Plane -->
+      <!-- Top White Header -->
       <header class="glass-header">
-        <div class="brand">AURA</div>
+        <div class="brand">Histogram</div>
         <div class="header-actions">
           <button class="icon-btn" onclick="showToast('Notifications')" title="Activity">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15.1 12 20.5 12 20.5Z" />
-            </svg>
-          </button>
-          <button class="icon-btn" onclick="showToast('Messages')" title="Messages">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.5 3.5L3.8 9.2C3 9.5 2.9 10.6 3.7 11L10.3 13.7L13 20.3C13.4 21.1 14.5 21 14.8 20.2L20.5 3.5Z" />
-              <line x1="10.3" y1="13.7" x2="15.2" y2="8.8" />
             </svg>
           </button>
         </div>
@@ -32,30 +26,30 @@
       <!-- Horizontal Circular Stories -->
       <section class="stories-row" id="storiesContainer"></section>
 
-      <!-- Vertical Scrolling Feed -->
+      <!-- Seamless Full-Bleed Feed -->
       <main class="feed" id="feedContainer"></main>
     </div>
 
-    <!-- EXPLORE TAB -->
+    <!-- EXPLORE / SEARCH TAB -->
     <div id="tab-explore" class="tab-view">
       <div class="section-pad">
         <div class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="10.5" cy="10.5" r="7" />
             <line x1="15.8" y1="15.8" x2="20.5" y2="20.5" />
           </svg>
           <input type="text" id="searchInput" placeholder="Search creators..." oninput="filterExplore(this.value)">
         </div>
-        <div class="explore-grid" id="exploreGrid"></div>
       </div>
+      <div class="explore-grid" id="exploreGrid"></div>
     </div>
 
     <!-- PROFILE TAB -->
     <div id="tab-profile" class="tab-view">
-      <!-- Profile Top Bar: Top-Left Create (+), Top-Right New Menu Icon -->
+      <!-- Profile Top Bar: Left Create (+), Right Menu -->
       <header class="glass-header">
         <button class="icon-btn" onclick="openModal('postModal')" title="Create Post">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
@@ -63,9 +57,8 @@
 
         <div class="profile-header-handle">@founder</div>
 
-        <button class="icon-btn" onclick="showToast('Settings & Menu')" title="Menu">
-          <!-- Your New 3-Line Menu Icon (Top 2 equal, bottom short right) -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <button class="icon-btn" onclick="showToast('Menu')" title="Menu">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="5" y1="6.5" x2="19" y2="6.5" />
             <line x1="5" y1="12" x2="19" y2="12" />
             <line x1="12" y1="17.5" x2="19" y2="17.5" />
@@ -73,50 +66,56 @@
         </button>
       </header>
 
-      <div class="section-pad">
-        <div class="profile-card">
-          <img class="profile-pic" id="profileAvatar" src="" alt="Profile">
-          <h2 class="profile-title">Founder</h2>
-          <p class="profile-handle">Clean minimal social space</p>
-          <div class="stats-row">
-            <div class="stat-box"><strong id="statPosts">2</strong><span>Posts</span></div>
-            <div class="stat-box"><strong>12.4K</strong><span>Followers</span></div>
-            <div class="stat-box"><strong>340</strong><span>Following</span></div>
-          </div>
+      <div class="profile-section">
+        <img class="profile-pic" id="profileAvatar" src="" alt="Profile">
+        <h2 class="profile-title">Founder</h2>
+        <p class="profile-handle">Clean minimal social space</p>
+        <div class="stats-row">
+          <div class="stat-box"><strong id="statPosts">2</strong><span>Posts</span></div>
+          <div class="stat-box"><strong>12.4K</strong><span>Followers</span></div>
+          <div class="stat-box"><strong>340</strong><span>Following</span></div>
         </div>
-        <div class="explore-grid" id="profileGrid"></div>
       </div>
+      <div class="explore-grid" id="profileGrid"></div>
     </div>
   </div>
 
-  <!-- Compact Rounded Pill Footer (Equal Size & Thin Stroke Icons) -->
+  <!-- FOOTER: Exact Order (Home -> Reel -> Share -> Search -> Profile) -->
   <nav class="bottom-dock">
-    <!-- 1. Home Icon -->
+    <!-- 1. Home -->
     <button class="nav-item active" data-tab="home" onclick="switchTab('home')" title="Home">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 10.5L12 3l9 7.5" />
         <path d="M6.5 12.5V17a3.5 3.5 0 0 0 3.5 3.5h4a3.5 3.5 0 0 0 3.5-3.5v-4.5" />
       </svg>
     </button>
 
-    <!-- 2. Search Icon -->
+    <!-- 2. Reel -->
+    <button class="nav-item" onclick="showToast('Reels')" title="Reels">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="8 5.5 18.5 12 8 18.5 8 5.5" />
+      </svg>
+    </button>
+
+    <!-- 3. Share / Messages (Paper Plane) -->
+    <button class="nav-item" onclick="showToast('Messages & Share')" title="Share">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 3.5L3.8 9.2C3 9.5 2.9 10.6 3.7 11L10.3 13.7L13 20.3C13.4 21.1 14.5 21 14.8 20.2L20.5 3.5Z" />
+        <line x1="10.3" y1="13.7" x2="15.2" y2="8.8" />
+      </svg>
+    </button>
+
+    <!-- 4. Search -->
     <button class="nav-item" data-tab="explore" onclick="switchTab('explore')" title="Search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="10.5" cy="10.5" r="7" />
         <line x1="15.8" y1="15.8" x2="20.5" y2="20.5" />
       </svg>
     </button>
 
-    <!-- 3. Reels Triangle Icon -->
-    <button class="nav-item" onclick="showToast('Reels')" title="Reels">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="8 5.5 18.5 12 8 18.5 8 5.5" />
-      </svg>
-    </button>
-
-    <!-- 4. Profile Icon -->
+    <!-- 5. Profile -->
     <button class="nav-item" data-tab="profile" onclick="switchTab('profile')" title="Profile">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="8.2" r="4.2" />
         <path d="M5 19.8C5.6 16.4 8.5 14.5 12 14.5C15.5 14.5 18.4 16.4 19 19.8" />
       </svg>
@@ -129,7 +128,7 @@
       <div class="modal-header">
         <h3>New Post</h3>
         <button class="icon-btn" onclick="closeModal('postModal')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <textarea id="captionInput" class="glass-input" rows="3" placeholder="Write a caption..."></textarea>
@@ -144,14 +143,14 @@
       <div class="modal-header">
         <h3>Comments</h3>
         <button class="icon-btn" onclick="closeModal('commentModal')">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div id="commentsList" class="comments-list"></div>
       <div class="comment-input-row">
         <input id="newCommentInput" class="glass-input" style="margin-bottom:0;" type="text" placeholder="Add a comment...">
         <button class="icon-btn" onclick="submitComment()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.5 3.5L3.8 9.2C3 9.5 2.9 10.6 3.7 11L10.3 13.7L13 20.3C13.4 21.1 14.5 21 14.8 20.2L20.5 3.5Z" />
             <line x1="10.3" y1="13.7" x2="15.2" y2="8.8" />
           </svg>
@@ -162,6 +161,6 @@
 
   <div id="toast" class="glass-toast"></div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
