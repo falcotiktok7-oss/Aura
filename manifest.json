@@ -1,15 +1,8 @@
 {
-  "name": "AURA Glass Social",
+  "name": "AURA White Glass Social",
   "short_name": "AURA",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#06070d",
-  "theme_color": "#8b5cf6",
-  "icons": [
-    {
-      "src": "https://unsplash.com",
-      "sizes": "192x192",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#f4f6fb",
+  "theme_color": "#ffffff"
 }
