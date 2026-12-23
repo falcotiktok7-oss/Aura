@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Glass Social App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Glass Header -->
+    <header class="glass-header">
+      <div class="brand">AURA</div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="showToast('No new notifications')" title="Notifications">🔔</button>
+        <button class="icon-btn" onclick="switchTab('chat')" title="Messages">✉️</button>
+      </div>
+    </header>
+
+    <!-- HOME TAB -->
+    <div id="tab-home" class="tab-view active">
+      <!-- Stories Row -->
+      <section class="stories-row" id="storiesContainer"></section>
+
+      <!-- Main Feed -->
+      <main class="feed" id="feedContainer"></main>
+    </div>
+
+    <!-- EXPLORE TAB -->
+    <div id="tab-explore" class="tab-view">
+      <div class="section-pad">
+        <input type="text" id="searchInput" class="glass-input" placeholder="Search creators, vibes, tags..." oninput="filterExplore(this.value)">
+        <div class="explore-grid" id="exploreGrid"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tab-profile" class="tab-view">
+      <div class="section-pad">
+        <div class="profile-card">
+          <img class="profile-pic" src="https://unsplash.com" alt="Profile">
+          <h2 class="profile-title">Founder <span class="verified-badge">✓</span></h2>
+          <p class="profile-handle">@founder • Building the future ✨</p>
+          <div class="stats-row">
+            <div class="stat-box"><strong id="statPosts">2</strong><span>Posts</span></div>
+            <div class="stat-box"><strong>12.4K</strong><span>Followers</span></div>
+            <div class="stat-box"><strong>340</strong><span>Following</span></div>
+          </div>
+        </div>
+        <h4 class="sub-heading">Your Glass Posts</h4>
+        <div class="explore-grid" id="profileGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Navigation -->
+  <nav class="bottom-dock">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">🏠</button>
+    <button class="nav-item" data-tab="explore" onclick="switchTab('explore')">🔍</button>
+    <button class="create-fab" onclick="openModal('postModal')" title="Create Post">+</button>
+    <button class="nav-item" onclick="showToast('Reels mode coming in next update!')">🎬</button>
+    <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">👤</button>
+  </nav>
+
+  <!-- Create Post Modal -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3>Create Glass Post</h3>
+        <button class="icon-btn" onclick="closeModal('postModal')">✕</button>
+      </div>
+      <textarea id="captionInput" class="glass-input" rows="3" placeholder="Kya chal raha hai? Write a caption..."></textarea>
+      <input id="imageInput" class="glass-input" type="text" placeholder="Image URL (blank chhodne par random aesthetic image lagegi)">
+      <button class="primary-btn" onclick="publishPost()">Share to Feed ✨</button>
+    </div>
+  </div>
+
+  <!-- Comments Drawer Modal -->
+  <div class="modal-backdrop" id="commentModal">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3>Comments</h3>
+        <button class="icon-btn" onclick="closeModal('commentModal')">✕</button>
+      </div>
+      <div id="commentsList" class="comments-list"></div>
+      <div class="comment-input-row">
+        <input id="newCommentInput" class="glass-input" style="margin-bottom:0;" type="text" placeholder="Add a glass comment...">
+        <button class="icon-btn" onclick="submitComment()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Toast -->
+  <div id="toast" class="glass-toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
