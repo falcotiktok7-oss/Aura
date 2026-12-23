@@ -383,24 +383,27 @@ body {
 .sub-heading { font-size: 0.9rem; font-weight: 700; color: #64748b; margin-bottom: 8px; }
 
 /* SLIM COMPACT FROSTED WHITE BOTTOM DOCK (5 ICONS) */
+/* COMPACT FLOATING PILL BOTTOM DOCK (5 ICONS) */
 .bottom-dock {
   position: fixed;
-  bottom: 12px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 410px;
-  height: 52px; /* Pehle 66px tha, ab slim compact 52px */
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(26px);
-  -webkit-backdrop-filter: blur(26px);
+  width: auto;
+  min-width: 265px;
+  max-width: 300px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1.5px solid #ffffff;
-  border-radius: 18px;
+  border-radius: 15px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
+  gap: 6px;
   padding: 0 8px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
   z-index: 60;
 }
 
@@ -408,9 +411,9 @@ body {
   background: none;
   border: none;
   color: #64748b;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -418,32 +421,32 @@ body {
 }
 
 .nav-item svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .nav-item.active, .nav-item:hover {
-  color: #0f172a;
-  background: rgba(15, 23, 42, 0.07);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
 }
 
 .create-fab {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   border: none;
   background: #0f172a;
   color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
   transition: transform 0.18s ease;
 }
 
 .create-fab svg {
-  width: 20px;
-  height: 20px;
+  width: 17px;
+  height: 17px;
 }
 
 .create-fab:active { transform: scale(0.92); }
