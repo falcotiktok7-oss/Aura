@@ -1,17 +1,8 @@
-function makeAvatar(initials, c1, c2) {
+function makeDefaultDp() {
   const svg = `<svg xmlns="http://w3.org" width="150" height="150" viewBox="0 0 150 150">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="150" height="150" fill="url(#g)"/>
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="52">${initials}</text>
-  </svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-
-function makePhotoFallback(title, c1, c2) {
-  const svg = `<svg xmlns="http://w3.org" width="800" height="600" viewBox="0 0 800 600">
-    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="800" height="600" fill="url(#bg)"/>
-    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="30">${title}</text>
+    <rect width="150" height="150" fill="#f1f5f9"/>
+    <circle cx="75" cy="56" r="24" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <path d="M35 124C39 102 55 90 75 90C95 90 111 102 115 124" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -27,96 +18,144 @@ const ICONS = {
   bookmarkFilled: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
 };
 
-/* Direct High-Resolution Image Links */
-const FOUNDER_AVATAR = "https://pexels.com";
+let userDp = localStorage.getItem("histogram_dp") || makeDefaultDp();
+let stories = JSON.parse(localStorage.getItem("histogram_stories") || "[]");
+let posts = JSON.parse(localStorage.getItem("histogram_posts") || "[]");
 
-const stories = [
-  { name: "aanya.ui", img: "https://pexels.com", fallback: makeAvatar("AS", "#3b82f6", "#8b5cf6") },
-  { name: "rohan_dev", img: "https://pexels.com", fallback: makeAvatar("RV", "#0ea5e9", "#2563eb") },
-  { name: "zoya.vibes", img: "https://pexels.com", fallback: makeAvatar("ZV", "#ec4899", "#8b5cf6") },
-  { name: "kabir.x", img: "https://pexels.com", fallback: makeAvatar("KX", "#10b981", "#0284c7") },
-  { name: "meera.art", img: "https://pexels.com", fallback: makeAvatar("MA", "#f59e0b", "#ef4444") }
-];
+let selectedMediaData = null;
+let selectedMediaType = "image";
+let activeCommentPostId = null;
 
-let posts = [
-  {
-    id: 1,
-    handle: "aanya.ui",
-    time: "14m",
-    avatar: "https://pexels.com",
-    avatarFallback: makeAvatar("AS", "#3b82f6", "#8b5cf6"),
-    caption: "Golden hour reflections and calm white minimal spaces.",
-    image: "https://pexels.com",
-    imageFallback: makePhotoFallback("Golden Hour", "#6366f1", "#ec4899"),
-    likes: 342,
-    liked: false,
-    saved: false,
-    comments: [
-      { user: "rohan_dev", text: "Cleanest feed vibe!" },
-      { user: "zoya.vibes", text: "Love this aesthetic" }
-    ]
-  },
-  {
-    id: 2,
-    handle: "rohan_dev",
-    time: "1h",
-    avatar: "https://pexels.com",
-    avatarFallback: makeAvatar("RV", "#0ea5e9", "#2563eb"),
-    caption: "Late night coding session & minimal desk setup.",
-    image: "https://pexels.com",
-    imageFallback: makePhotoFallback("Minimal Setup", "#0284c7", "#1e293b"),
-    likes: 618,
+function saveState() {
+  try {
+    localStorage.setItem("histogram_dp", userDp);
+    localStorage.setItem("histogram_stories", JSON.stringify(stories));
+    localStorage.setItem("histogram_posts", JSON.stringify(posts));
+  } catch (e) {
+    showToast("Storage full — smaller photo choose karein");
+  }
+}
+
+/* Compress image so phone gallery photos save smoothly */
+function compressImage(file, maxWidth, callback) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, maxWidth / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* 1. Direct Gallery Story Upload */
+function handleStoryUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  compressImage(file, 720, (dataUrl) => {
+    stories.unshift({ id: Date.now(), name: "founder", img: dataUrl });
+    saveState();
+    renderStories();
+    showToast("Story added from gallery!");
+  });
+  event.target.value = "";
+}
+
+function viewStory(imgUrl) {
+  document.getElementById("storyViewerImg").src = imgUrl;
+  openModal("storyViewerModal");
+}
+
+/* 2. Direct Gallery Profile DP Upload */
+function handleDpUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  compressImage(file, 300, (dataUrl) => {
+    userDp = dataUrl;
+    posts.forEach(p => { if (p.handle === "founder") p.avatar = userDp; });
+    saveState();
+    renderFeed();
+    showToast("Profile photo updated!");
+  });
+  event.target.value = "";
+}
+
+/* 3. Direct Gallery Post Upload */
+function openPostModal() {
+  selectedMediaData = null;
+  document.getElementById("mediaPreviewBox").style.display = "none";
+  document.getElementById("galleryLabel").textContent = "Select Photo or Video from Gallery";
+  openModal("postModal");
+}
+
+function previewSelectedMedia(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const previewBox = document.getElementById("mediaPreviewBox");
+  document.getElementById("galleryLabel").textContent = file.name;
+
+  if (file.type.startsWith("video/")) {
+    selectedMediaType = "video";
+    selectedMediaData = URL.createObjectURL(file);
+    previewBox.innerHTML = `<video src="${selectedMediaData}" controls muted playsinline></video>`;
+    previewBox.style.display = "block";
+  } else {
+    selectedMediaType = "image";
+    compressImage(file, 900, (dataUrl) => {
+      selectedMediaData = dataUrl;
+      previewBox.innerHTML = `<img src="${selectedMediaData}" alt="Preview" />`;
+      previewBox.style.display = "block";
+    });
+  }
+}
+
+function publishPost() {
+  const caption = document.getElementById("captionInput").value.trim();
+  if (!selectedMediaData) {
+    showToast("Pehle gallery se photo ya video chunein!");
+    return;
+  }
+
+  posts.unshift({
+    id: Date.now(),
+    handle: "founder",
+    time: "Just now",
+    avatar: userDp,
+    caption: caption,
+    media: selectedMediaData,
+    mediaType: selectedMediaType,
+    likes: 1,
     liked: true,
     saved: false,
-    comments: [
-      { user: "kabir.x", text: "Setup goals bhai!" }
-    ]
-  },
-  {
-    id: 3,
-    handle: "zoya.vibes",
-    time: "3h",
-    avatar: "https://pexels.com",
-    avatarFallback: makeAvatar("ZV", "#ec4899", "#8b5cf6"),
-    caption: "Slow mornings with iced latte and fresh air.",
-    image: "https://pexels.com",
-    imageFallback: makePhotoFallback("Morning Coffee", "#d97706", "#78350f"),
-    likes: 489,
-    liked: false,
-    saved: true,
     comments: []
-  },
-  {
-    id: 4,
-    handle: "kabir.x",
-    time: "5h",
-    avatar: "https://pexels.com",
-    avatarFallback: makeAvatar("KX", "#10b981", "#0284c7"),
-    caption: "Above the clouds — weekend escape to the hills.",
-    image: "https://pexels.com",
-    imageFallback: makePhotoFallback("Mountain Escape", "#059669", "#0f172a"),
-    likes: 924,
-    liked: false,
-    saved: false,
-    comments: [
-      { user: "meera.art", text: "Unreal view!" }
-    ]
-  }
-];
+  });
 
-let activeCommentPostId = null;
+  if (selectedMediaType === "image") saveState();
+  document.getElementById("captionInput").value = "";
+  closeModal("postModal");
+  switchTab("home");
+  renderFeed();
+  showToast("Posted from gallery!");
+}
 
 function renderStories() {
   const container = document.getElementById("storiesContainer");
   const addBtn = `
-    <div class="story-item" onclick="openModal('postModal')">
+    <div class="story-item" onclick="document.getElementById('storyGalleryInput').click()">
       <div class="story-ring add-story"><div class="story-avatar">${ICONS.plus}</div></div>
       <span class="story-name">Your story</span>
     </div>
   `;
   const items = stories.map(s => `
-    <div class="story-item" onclick="showToast('@${s.name}')">
-      <div class="story-ring"><img class="story-avatar" src="${s.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${s.fallback}'"></div>
+    <div class="story-item" onclick="viewStory('${s.img}')">
+      <div class="story-ring"><img class="story-avatar" src="${s.img}" alt="${s.name}"></div>
       <span class="story-name">${s.name}</span>
     </div>
   `).join("");
@@ -125,21 +164,38 @@ function renderStories() {
 
 function renderFeed() {
   const container = document.getElementById("feedContainer");
+
+  if (posts.length === 0) {
+    container.innerHTML = `
+      <div class="empty-feed-box">
+        <h3>No posts yet</h3>
+        <p>Apni phone gallery se pehli photo ya video upload karein</p>
+        <button class="primary-btn" style="max-width:220px;" onclick="openPostModal()">Open Gallery</button>
+      </div>
+    `;
+    renderExplore([]);
+    renderProfile();
+    return;
+  }
+
   container.innerHTML = posts.map(post => `
     <article class="post-card">
       <div class="post-header">
         <div class="user-meta">
-          <img class="user-avatar" src="${post.avatar}" alt="${post.handle}" onerror="this.onerror=null;this.src='${post.avatarFallback}'">
+          <img class="user-avatar" src="${post.avatar || userDp}" alt="${post.handle}">
           <div>
             <div class="user-name">${post.handle}</div>
             <div class="post-time">${post.time}</div>
           </div>
         </div>
-        <button class="post-menu-btn" onclick="showToast('Post options')">${ICONS.menu}</button>
+        <button class="post-menu-btn" onclick="deletePost(${post.id})" title="Delete post">${ICONS.menu}</button>
       </div>
 
       <div class="post-media-wrap" ondblclick="toggleLike(${post.id})">
-        <img class="post-media" src="${post.image}" alt="Post" onerror="this.onerror=null;this.src='${post.imageFallback}'">
+        ${post.mediaType === "video"
+          ? `<video class="post-media" src="${post.media}" controls playsinline></video>`
+          : `<img class="post-media" src="${post.media}" alt="Post">`
+        }
       </div>
 
       <div class="post-actions">
@@ -159,7 +215,7 @@ function renderFeed() {
         </button>
       </div>
 
-      <p class="post-caption"><strong>${post.handle}</strong> ${post.caption}</p>
+      ${post.caption ? `<p class="post-caption"><strong>${post.handle}</strong> ${post.caption}</p>` : ''}
     </article>
   `).join("");
 
@@ -169,22 +225,43 @@ function renderFeed() {
 
 function renderExplore(list) {
   document.getElementById("exploreGrid").innerHTML = list.map(p => `
-    <div class="grid-tile" onclick="switchTab('home')"><img src="${p.image}" alt="${p.handle}" onerror="this.onerror=null;this.src='${p.imageFallback}'"></div>
+    <div class="grid-tile" onclick="switchTab('home')">
+      ${p.mediaType === "video" ? `<video src="${p.media}" muted></video>` : `<img src="${p.media}" alt="Post">`}
+    </div>
   `).join("");
 }
 
 function filterExplore(q) {
-  renderExplore(posts.filter(p => p.handle.toLowerCase().includes(q.toLowerCase()) || p.caption.toLowerCase().includes(q.toLowerCase())));
+  renderExplore(posts.filter(p => (p.caption || "").toLowerCase().includes(q.toLowerCase())));
 }
 
 function renderProfile() {
   document.getElementById("statPosts").textContent = posts.length;
   const pic = document.getElementById("profileAvatar");
-  if (pic) {
-    pic.src = FOUNDER_AVATAR;
-    pic.onerror = () => { pic.src = makeAvatar("FN", "#0f172a", "#334155"); };
+  if (pic) pic.src = userDp;
+  document.getElementById("profileGrid").innerHTML = posts.map(p => `
+    <div class="grid-tile">
+      ${p.mediaType === "video" ? `<video src="${p.media}" muted></video>` : `<img src="${p.media}" alt="Post">`}
+    </div>
+  `).join("");
+}
+
+function deletePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  saveState();
+  renderFeed();
+  showToast("Post removed");
+}
+
+function clearAllData() {
+  if (confirm("Saari gallery posts aur stories reset karni hain?")) {
+    localStorage.clear();
+    posts = [];
+    stories = [];
+    userDp = makeDefaultDp();
+    renderStories();
+    renderFeed();
   }
-  document.getElementById("profileGrid").innerHTML = posts.map(p => `<div class="grid-tile"><img src="${p.image}" alt="Post" onerror="this.onerror=null;this.src='${p.imageFallback}'"></div>`).join("");
 }
 
 function toggleLike(id) {
@@ -192,6 +269,7 @@ function toggleLike(id) {
   if (!post) return;
   post.liked = !post.liked;
   post.likes += post.liked ? 1 : -1;
+  saveState();
   renderFeed();
 }
 
@@ -199,6 +277,7 @@ function toggleSave(id) {
   const post = posts.find(p => p.id === id);
   if (!post) return;
   post.saved = !post.saved;
+  saveState();
   renderFeed();
 }
 
@@ -217,32 +296,8 @@ function submitComment() {
   const post = posts.find(p => p.id === activeCommentPostId);
   post.comments.push({ user: "founder", text: input.value.trim() });
   input.value = "";
+  saveState();
   openComments(activeCommentPostId);
-  renderFeed();
-}
-
-function publishPost() {
-  const caption = document.getElementById("captionInput").value.trim();
-  const img = document.getElementById("imageInput").value.trim();
-  if (!caption && !img) return;
-  posts.unshift({
-    id: Date.now(),
-    handle: "founder",
-    time: "Just now",
-    avatar: FOUNDER_AVATAR,
-    avatarFallback: makeAvatar("FN", "#0f172a", "#334155"),
-    caption: caption || "New vibe",
-    image: img || "https://pexels.com",
-    imageFallback: makePhotoFallback("New Post", "#2563eb", "#0f172a"),
-    likes: 1,
-    liked: true,
-    saved: false,
-    comments: []
-  });
-  document.getElementById("captionInput").value = "";
-  document.getElementById("imageInput").value = "";
-  closeModal("postModal");
-  switchTab("home");
   renderFeed();
 }
 
