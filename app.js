@@ -12,10 +12,10 @@ const ICONS = {
 };
 
 const stories = [
-  { name: "aanya.ui", img: "https://unsplash.com" },
-  { name: "rohan_dev", img: "https://unsplash.com" },
-  { name: "zoya.vibes", img: "https://unsplash.com" },
-  { name: "kabir.x", img: "https://unsplash.com" }
+  { name: "aanya.ui", img: "https://picsum.photos" },
+  { name: "rohan_dev", img: "https://picsum.photos" },
+  { name: "zoya.vibes", img: "https://picsum.photos" },
+  { name: "kabir.x", img: "https://picsum.photos" }
 ];
 
 let posts = [
@@ -25,9 +25,9 @@ let posts = [
     handle: "aanya.ui",
     verified: true,
     time: "18m ago",
-    avatar: "https://unsplash.com",
+    avatar: "https://picsum.photos",
     caption: "Clean white frosted glass & minimal aesthetics. Pure Apple-grade clarity.",
-    image: "https://unsplash.com",
+    image: "https://picsum.photos",
     likes: 248,
     liked: false,
     saved: false,
@@ -42,9 +42,9 @@ let posts = [
     handle: "rohan_dev",
     verified: true,
     time: "2h ago",
-    avatar: "https://unsplash.com",
+    avatar: "https://picsum.photos",
     caption: "Morning workspace setup. Minimal design always wins.",
-    image: "https://unsplash.com",
+    image: "https://picsum.photos",
     likes: 512,
     liked: true,
     saved: false,
@@ -198,7 +198,7 @@ function renderCommentsList() {
   const post = posts.find(p => p.id === activeCommentPostId);
   const list = document.getElementById("commentsList");
   if (!post || post.comments.length === 0) {
-    list.innerHTML = `<p style="color:var(--text-secondary);font-size:0.85rem;">No comments yet. Be the first!</p>`;
+    list.innerHTML = `<p style="color:#64748b;font-size:0.85rem;">No comments yet. Be the first!</p>`;
     return;
   }
   list.innerHTML = post.comments.map(c => `
@@ -233,9 +233,9 @@ function publishPost() {
     handle: "founder",
     verified: true,
     time: "Just now",
-    avatar: "https://unsplash.com",
+    avatar: "https://picsum.photos",
     caption: caption || "Clean aesthetic",
-    image: customImg || "https://unsplash.com",
+    image: customImg || `https://picsum.photos{Date.now()}/800/600`,
     likes: 1,
     liked: true,
     saved: false,
