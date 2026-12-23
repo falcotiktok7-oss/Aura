@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Histogram</title>
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=18" />
 </head>
 <body>
 
@@ -24,7 +24,6 @@
 
       <!-- Horizontal Circular Stories -->
       <section class="stories-row" id="storiesContainer"></section>
-      <input type="file" id="storyGalleryInput" accept="image/*" style="display:none;" onchange="handleStoryUpload(event)" />
 
       <!-- Seamless Full-Bleed Feed -->
       <main class="feed" id="feedContainer"></main>
@@ -68,11 +67,12 @@
       </header>
 
       <div class="profile-section">
-        <div class="dp-wrap" onclick="document.getElementById('dpGalleryInput').click()" title="Tap to change profile photo">
+        <!-- Direct Native Touch Overlay for DP -->
+        <div class="dp-wrap" title="Tap to change profile photo">
           <img class="profile-pic" id="profileAvatar" src="" alt="Profile">
           <span class="dp-badge">+</span>
+          <input type="file" id="dpGalleryInput" accept="image/*" class="native-file-overlay" onchange="handleDpUpload(event)" />
         </div>
-        <input type="file" id="dpGalleryInput" accept="image/*" style="display:none;" onchange="handleDpUpload(event)" />
 
         <h2 class="profile-title">Founder</h2>
         <p class="profile-handle">Tap photo to update DP from gallery</p>
@@ -123,7 +123,7 @@
     </button>
   </nav>
 
-  <!-- Create Post Modal (Direct Android Gallery Picker) -->
+  <!-- Create Post Modal (Direct Native File Overlay) -->
   <div class="modal-backdrop" id="postModal">
     <div class="glass-modal">
       <div class="modal-header">
@@ -133,14 +133,14 @@
         </button>
       </div>
 
-      <div class="gallery-dropzone" onclick="document.getElementById('postGalleryInput').click()">
+      <div class="gallery-dropzone">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        <span id="galleryLabel">Select Photo or Video from Gallery</span>
+        <span id="galleryLabel">Tap here to open Gallery</span>
+        <input type="file" id="postGalleryInput" accept="image/*,video/*" class="native-file-overlay" onchange="previewSelectedMedia(event)" />
       </div>
-      <input type="file" id="postGalleryInput" accept="image/*,video/*" style="display:none;" onchange="previewSelectedMedia(event)" />
 
       <div id="mediaPreviewBox" class="media-preview-box"></div>
 
@@ -181,6 +181,6 @@
 
   <div id="toast" class="glass-toast"></div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
