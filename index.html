@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURA — Glass Social App</title>
+  <title>AURA — White Glass Social</title>
   <link rel="manifest" href="manifest.json" />
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Ambient Background Orbs -->
+  <!-- Soft Pastel Light Aura Background -->
   <div class="ambient-bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -18,28 +18,32 @@
   </div>
 
   <div class="app-shell">
-    <!-- Top Glass Header -->
+    <!-- Top Frosted White Glass Header -->
     <header class="glass-header">
       <div class="brand">AURA</div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="showToast('No new notifications')" title="Notifications">🔔</button>
-        <button class="icon-btn" onclick="switchTab('chat')" title="Messages">✉️</button>
+        <button class="icon-btn" onclick="showToast('No new notifications')" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="icon-btn" onclick="showToast('Messages opening soon!')" title="Messages">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
       </div>
     </header>
 
     <!-- HOME TAB -->
     <div id="tab-home" class="tab-view active">
-      <!-- Stories Row -->
       <section class="stories-row" id="storiesContainer"></section>
-
-      <!-- Main Feed -->
       <main class="feed" id="feedContainer"></main>
     </div>
 
     <!-- EXPLORE TAB -->
     <div id="tab-explore" class="tab-view">
       <div class="section-pad">
-        <input type="text" id="searchInput" class="glass-input" placeholder="Search creators, vibes, tags..." oninput="filterExplore(this.value)">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search creators, vibes, tags..." oninput="filterExplore(this.value)">
+        </div>
         <div class="explore-grid" id="exploreGrid"></div>
       </div>
     </div>
@@ -49,53 +53,74 @@
       <div class="section-pad">
         <div class="profile-card">
           <img class="profile-pic" src="https://unsplash.com" alt="Profile">
-          <h2 class="profile-title">Founder <span class="verified-badge">✓</span></h2>
-          <p class="profile-handle">@founder • Building the future ✨</p>
+          <h2 class="profile-title">
+            Founder
+            <span class="verified-badge">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+          </h2>
+          <p class="profile-handle">@founder • Building clean white glass UI</p>
           <div class="stats-row">
             <div class="stat-box"><strong id="statPosts">2</strong><span>Posts</span></div>
             <div class="stat-box"><strong>12.4K</strong><span>Followers</span></div>
             <div class="stat-box"><strong>340</strong><span>Following</span></div>
           </div>
         </div>
-        <h4 class="sub-heading">Your Glass Posts</h4>
+        <h4 class="sub-heading">Your Posts</h4>
         <div class="explore-grid" id="profileGrid"></div>
       </div>
     </div>
   </div>
 
-  <!-- Floating Bottom Navigation -->
+  <!-- Floating White Glass Bottom Dock -->
   <nav class="bottom-dock">
-    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">🏠</button>
-    <button class="nav-item" data-tab="explore" onclick="switchTab('explore')">🔍</button>
-    <button class="create-fab" onclick="openModal('postModal')" title="Create Post">+</button>
-    <button class="nav-item" onclick="showToast('Reels mode coming in next update!')">🎬</button>
-    <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">👤</button>
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')" title="Home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </button>
+    <button class="nav-item" data-tab="explore" onclick="switchTab('explore')" title="Explore">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="create-fab" onclick="openModal('postModal')" title="Create Post">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button class="nav-item" onclick="showToast('Reels coming soon!')" title="Reels">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4" ry="4"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+    </button>
+    <button class="nav-item" data-tab="profile" onclick="switchTab('profile')" title="Profile">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
   </nav>
 
   <!-- Create Post Modal -->
   <div class="modal-backdrop" id="postModal">
     <div class="glass-modal">
       <div class="modal-header">
-        <h3>Create Glass Post</h3>
-        <button class="icon-btn" onclick="closeModal('postModal')">✕</button>
+        <h3>Create Post</h3>
+        <button class="icon-btn" onclick="closeModal('postModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <textarea id="captionInput" class="glass-input" rows="3" placeholder="Kya chal raha hai? Write a caption..."></textarea>
-      <input id="imageInput" class="glass-input" type="text" placeholder="Image URL (blank chhodne par random aesthetic image lagegi)">
-      <button class="primary-btn" onclick="publishPost()">Share to Feed ✨</button>
+      <textarea id="captionInput" class="glass-input" rows="3" placeholder="Write something clean & aesthetic..."></textarea>
+      <input id="imageInput" class="glass-input" type="text" placeholder="Image URL (optional)">
+      <button class="primary-btn" onclick="publishPost()">Publish Post</button>
     </div>
   </div>
 
-  <!-- Comments Drawer Modal -->
+  <!-- Comments Modal -->
   <div class="modal-backdrop" id="commentModal">
     <div class="glass-modal">
       <div class="modal-header">
         <h3>Comments</h3>
-        <button class="icon-btn" onclick="closeModal('commentModal')">✕</button>
+        <button class="icon-btn" onclick="closeModal('commentModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div id="commentsList" class="comments-list"></div>
       <div class="comment-input-row">
-        <input id="newCommentInput" class="glass-input" style="margin-bottom:0;" type="text" placeholder="Add a glass comment...">
-        <button class="icon-btn" onclick="submitComment()">➤</button>
+        <input id="newCommentInput" class="glass-input" style="margin-bottom:0;" type="text" placeholder="Write a comment...">
+        <button class="icon-btn" onclick="submitComment()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
       </div>
     </div>
   </div>
