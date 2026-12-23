@@ -8,26 +8,24 @@ function makeAvatar(initials, c1, c2) {
 }
 
 function makeCardArt(title, subtitle, c1, c2) {
-  const svg = `<svg xmlns="http://w3.org" width="800" height="560" viewBox="0 0 800 560">
+  const svg = `<svg xmlns="http://w3.org" width="800" height="600" viewBox="0 0 800 600">
     <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="800" height="560" fill="url(#bg)"/>
-    <rect x="64" y="365" width="672" height="130" rx="24" fill="rgba(255,255,255,0.85)"/>
-    <text x="96" y="424" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="32">${title}</text>
-    <text x="96" y="462" fill="#475569" font-family="sans-serif" font-weight="600" font-size="20">${subtitle}</text>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="38">${title}</text>
+    <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-weight="600" font-size="22">${subtitle}</text>
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-/* ALL ICONS UNIFORM 20px SIZE & 1.8px THIN STROKE */
 const ICONS = {
-  plus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
-  menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="8" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="11" y1="18" x2="20" y2="18"/></svg>`,
-  heartOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15.1 12 20.5 12 20.5Z"/></svg>`,
-  heartFilled: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#e11d48" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15.1 12 20.5 12 20.5Z"/></svg>`,
-  comment: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
-  share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L3.8 9.2C3 9.5 2.9 10.6 3.7 11L10.3 13.7L13 20.3C13.4 21.1 14.5 21 14.8 20.2L20.5 3.5Z"/><line x1="10.3" y1="13.7" x2="15.2" y2="8.8"/></svg>`,
-  bookmarkOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
-  bookmarkFilled: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
+  plus: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  menu: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="6.5" x2="19" y2="6.5"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="17.5" x2="19" y2="17.5"/></svg>`,
+  heartOutline: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15.1 12 20.5 12 20.5Z"/></svg>`,
+  heartFilled: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#e11d48" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.9 4 11.3 4.9 12 6.2C12.7 4.9 14.1 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15.1 12 20.5 12 20.5Z"/></svg>`,
+  comment: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+  share: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L3.8 9.2C3 9.5 2.9 10.6 3.7 11L10.3 13.7L13 20.3C13.4 21.1 14.5 21 14.8 20.2L20.5 3.5Z"/><line x1="10.3" y1="13.7" x2="15.2" y2="8.8"/></svg>`,
+  bookmarkOutline: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+  bookmarkFilled: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
 };
 
 const stories = [
@@ -44,12 +42,12 @@ let posts = [
     handle: "aanya.ui",
     time: "18m",
     avatar: makeAvatar("AS", "#3b82f6", "#8b5cf6"),
-    caption: "Clean white interface & uniform thin SVG icons.",
-    image: makeCardArt("AURA White Edition", "Pure Minimal Social Feed", "#e0e7ff", "#fce7f3"),
+    caption: "Seamless full-bleed white feed with custom thin SVG icons.",
+    image: makeCardArt("AURA White Edition", "Full-Width Seamless Feed", "#e0e7ff", "#fce7f3"),
     likes: 248,
     liked: false,
     saved: false,
-    comments: [{ user: "rohan_dev", text: "Clean white look!" }]
+    comments: [{ user: "rohan_dev", text: "Clean full-screen feel!" }]
   },
   {
     id: 2,
@@ -57,7 +55,7 @@ let posts = [
     time: "2h",
     avatar: makeAvatar("RV", "#0ea5e9", "#2563eb"),
     caption: "Morning workspace setup.",
-    image: makeCardArt("Minimal Studio", "Clean White Setup", "#e0f2fe", "#f1f5f9"),
+    image: makeCardArt("Minimal Studio", "Edge-to-Edge Design", "#e0f2fe", "#f1f5f9"),
     likes: 512,
     liked: true,
     saved: false,
@@ -120,7 +118,7 @@ function renderFeed() {
         </button>
       </div>
 
-      <p class="post-caption" style="margin-top:8px;margin-bottom:0;"><strong>${post.handle}</strong> ${post.caption}</p>
+      <p class="post-caption"><strong>${post.handle}</strong> ${post.caption}</p>
     </article>
   `).join("");
 
