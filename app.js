@@ -1,18 +1,7 @@
-function makeAvatar(initials, c1, c2) {
-  const svg = `<svg xmlns="http://w3.org" width="120" height="120" viewBox="0 0 120 120">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="120" height="120" fill="url(#g)"/>
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="44">${initials}</text>
-  </svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-
-function makeCardArt(title, subtitle, c1, c2) {
+function makeFallback(label) {
   const svg = `<svg xmlns="http://w3.org" width="800" height="600" viewBox="0 0 800 600">
-    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-    <rect width="800" height="600" fill="url(#bg)"/>
-    <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-weight="800" font-size="38">${title}</text>
-    <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-weight="600" font-size="22">${subtitle}</text>
+    <rect width="800" height="600" fill="#f1f5f9"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-weight="600" font-size="24">${label}</text>
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -28,36 +17,82 @@ const ICONS = {
   bookmarkFilled: `<svg width="22" height="22" viewBox="0 0 24 24" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`
 };
 
+const FOUNDER_AVATAR = "https://pexels.com";
+
 const stories = [
-  { name: "aanya.ui", img: makeAvatar("AS", "#3b82f6", "#8b5cf6") },
-  { name: "rohan_dev", img: makeAvatar("RV", "#0ea5e9", "#2563eb") },
-  { name: "zoya.vibes", img: makeAvatar("ZV", "#ec4899", "#8b5cf6") },
-  { name: "kabir.x", img: makeAvatar("KX", "#10b981", "#0284c7") },
-  { name: "meera.art", img: makeAvatar("MA", "#f59e0b", "#ef4444") }
+  { name: "aanya.ui", img: "https://pexels.com" },
+  { name: "rohan_dev", img: "https://pexels.com" },
+  { name: "zoya.vibes", img: "https://pexels.com" },
+  { name: "kabir.x", img: "https://pexels.com" },
+  { name: "meera.art", img: "https://pexels.com" },
+  { name: "aryan.shots", img: "https://pexels.com" }
 ];
 
 let posts = [
   {
     id: 1,
     handle: "aanya.ui",
-    time: "18m",
-    avatar: makeAvatar("AS", "#3b82f6", "#8b5cf6"),
-    caption: "Seamless full-bleed white feed with custom thin SVG icons.",
-    image: makeCardArt("AURA White Edition", "Full-Width Seamless Feed", "#e0e7ff", "#fce7f3"),
-    likes: 248,
+    time: "14m",
+    avatar: "https://pexels.com",
+    caption: "Golden hour reflections and calm white minimal spaces.",
+    image: "https://pexels.com",
+    likes: 342,
     liked: false,
     saved: false,
-    comments: [{ user: "rohan_dev", text: "Clean full-screen feel!" }]
+    comments: [
+      { user: "rohan_dev", text: "Cleanest feed vibe!" },
+      { user: "zoya.vibes", text: "Love this aesthetic" }
+    ]
   },
   {
     id: 2,
     handle: "rohan_dev",
-    time: "2h",
-    avatar: makeAvatar("RV", "#0ea5e9", "#2563eb"),
-    caption: "Morning workspace setup.",
-    image: makeCardArt("Minimal Studio", "Edge-to-Edge Design", "#e0f2fe", "#f1f5f9"),
-    likes: 512,
+    time: "1h",
+    avatar: "https://pexels.com",
+    caption: "Late night coding session & minimal desk setup.",
+    image: "https://pexels.com",
+    likes: 618,
     liked: true,
+    saved: false,
+    comments: [
+      { user: "kabir.x", text: "Setup goals bhai!" }
+    ]
+  },
+  {
+    id: 3,
+    handle: "zoya.vibes",
+    time: "3h",
+    avatar: "https://pexels.com",
+    caption: "Slow mornings with iced latte and fresh air.",
+    image: "https://pexels.com",
+    likes: 489,
+    liked: false,
+    saved: true,
+    comments: []
+  },
+  {
+    id: 4,
+    handle: "kabir.x",
+    time: "5h",
+    avatar: "https://pexels.com",
+    caption: "Above the clouds — weekend escape to the hills.",
+    image: "https://pexels.com",
+    likes: 924,
+    liked: false,
+    saved: false,
+    comments: [
+      { user: "meera.art", text: "Unreal view!" }
+    ]
+  },
+  {
+    id: 5,
+    handle: "meera.art",
+    time: "8h",
+    avatar: "https://pexels.com",
+    caption: "Modern architecture & clean geometry.",
+    image: "https://pexels.com",
+    likes: 410,
+    liked: false,
     saved: false,
     comments: []
   }
@@ -75,7 +110,7 @@ function renderStories() {
   `;
   const items = stories.map(s => `
     <div class="story-item" onclick="showToast('@${s.name}')">
-      <div class="story-ring"><img class="story-avatar" src="${s.img}" alt="${s.name}"></div>
+      <div class="story-ring"><img class="story-avatar" src="${s.img}" alt="${s.name}" onerror="this.src='${makeFallback(s.name)}'"></div>
       <span class="story-name">${s.name}</span>
     </div>
   `).join("");
@@ -88,7 +123,7 @@ function renderFeed() {
     <article class="post-card">
       <div class="post-header">
         <div class="user-meta">
-          <img class="user-avatar" src="${post.avatar}" alt="${post.handle}">
+          <img class="user-avatar" src="${post.avatar}" alt="${post.handle}" onerror="this.src='${makeFallback(post.handle)}'">
           <div>
             <div class="user-name">${post.handle}</div>
             <div class="post-time">${post.time}</div>
@@ -98,7 +133,7 @@ function renderFeed() {
       </div>
 
       <div class="post-media-wrap" ondblclick="toggleLike(${post.id})">
-        <img class="post-media" src="${post.image}" alt="Post">
+        <img class="post-media" src="${post.image}" alt="Post" onerror="this.src='${makeFallback('AURA Post')}'">
       </div>
 
       <div class="post-actions">
@@ -139,8 +174,8 @@ function filterExplore(q) {
 function renderProfile() {
   document.getElementById("statPosts").textContent = posts.length;
   const pic = document.getElementById("profileAvatar");
-  if (pic) pic.src = makeAvatar("FN", "#0f172a", "#334155");
-  document.getElementById("profileGrid").innerHTML = posts.map(p => `<div class="grid-tile"><img src="${p.image}"></div>`).join("");
+  if (pic) pic.src = FOUNDER_AVATAR;
+  document.getElementById("profileGrid").innerHTML = posts.map(p => `<div class="grid-tile"><img src="${p.image}" alt="Post"></div>`).join("");
 }
 
 function toggleLike(id) {
@@ -185,9 +220,9 @@ function publishPost() {
     id: Date.now(),
     handle: "founder",
     time: "Just now",
-    avatar: makeAvatar("FN", "#0f172a", "#334155"),
-    caption: caption || "New post",
-    image: img || makeCardArt(caption.slice(0, 20) || "New Post", "AURA White", "#e0f2fe", "#fae8ff"),
+    avatar: FOUNDER_AVATAR,
+    caption: caption || "New vibe",
+    image: img || "https://pexels.com",
     likes: 1,
     liked: true,
     saved: false,
